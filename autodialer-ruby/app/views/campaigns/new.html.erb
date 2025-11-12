@@ -1,0 +1,47 @@
+<h1 class="text-2xl font-semibold mb-4">Create Campaign</h1>
+
+<%= form_with model: @campaign, local: true, multipart: true do |form| %>
+  <div class="card mb-6">
+    <div class="card-body space-y-4">
+      <div>
+        <%= form.label :name, class: "form-label" %>
+        <%= form.text_field :name, class: "form-input", required: true %>
+      </div>
+
+      <div>
+        <%= form.label :description, class: "form-label" %>
+        <%= form.text_area :description, rows: 3, class: "form-textarea" %>
+      </div>
+
+      <div>
+        <%= form.label :script, "Call Script (leave blank to use AI script)", class: "form-label" %>
+        <%= form.text_area :script, rows: 8, class: "form-textarea" %>
+        <label class="inline-flex items-center mt-2 space-x-2">
+          <%= form.check_box :generate_script_with_ai, { checked: true }, "1", "0" %>
+          <span>Generate script with AI</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-6">
+    <div class="card-body space-y-4">
+      <h2 class="card-title">Numbers</h2>
+      <p class="text-sm text-gray-500">Paste numbers (one per line) or upload a CSV/TXT file. Only +91 numbers will be dialed. For testing, use toll-free 1800 numbers.</p>
+      <div>
+        <%= form.label :number_list, "Paste numbers", class: "form-label" %>
+        <%= form.text_area :number_list, rows: 8, class: "form-textarea" %>
+      </div>
+      <div>
+        <%= form.label :number_file, "Upload numbers file", class: "form-label" %>
+        <%= form.file_field :number_file, accept: ".txt,.csv", class: "form-input" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-end space-x-2">
+    <%= link_to "Cancel", campaigns_path, class: "btn btn-secondary" %>
+    <%= form.submit "Save Campaign", class: "btn btn-primary" %>
+  </div>
+<% end %>
+

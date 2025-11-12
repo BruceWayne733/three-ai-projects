@@ -1,0 +1,10 @@
+Microservice Contracts and Backward Compatibility | Show how to design versioned APIs, schema validation layers, and compatibility testing pipelines that prevent breaking changes across services.
+Resilient Task Scheduling in Distributed Systems | Explain leader election, heartbeats, and job deduplication using Quartz, Celery, or Temporal for reliable background processing.
+Optimizing Database Access with Connection Pooling | Demonstrate pool sizing, prepared statement caching, circuit breakers, and failover handling in Postgres and MySQL.
+Streaming ETL with Apache Flink | Cover event-time windows, stateful operators, checkpoints, and exactly-once sinks for real-time data pipelines.
+Designing Secure API Gateways | Discuss token introspection, HMAC request signing, rate-limiting tiers, and enforcing zero-trust policies at the edge.
+LLM Function-Calling Architectures | Show dynamic tool selection, argument validation, parallel function execution, and safety guards for autonomous agents.
+Advanced Caching Consistency Models | Compare write-through, write-behind, and lease-based invalidation; explore hybrid caching for high-read workloads.
+Fault Injection and Chaos Engineering in Production | Explain controlled failure experiments, blast-radius limits, rollback automation, and recovery metrics.
+Privacy-Preserving Machine Learning | Introduce differential privacy, secure aggregation, and federated learning frameworks for data-sensitive domains.
+Building Internal Tooling with Platform APIs | Show how to compose reusable backend templates, audit pipelines, and developer self-service portals powered by internal APIs.

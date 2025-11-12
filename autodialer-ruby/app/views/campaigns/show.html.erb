@@ -1,0 +1,65 @@
+<div class="flex justify-between items-center mb-4">
+  <div>
+    <h1 class="text-2xl font-semibold"><%= @campaign.name %></h1>
+    <p class="text-gray-500"><%= @campaign.description %></p>
+  </div>
+  <div class="space-x-2">
+    <% if @campaign.status.in?(%w[draft queued paused]) %>
+      <%= button_to "Start Campaign", start_campaign_path(@campaign), method: :post, class: "btn btn-primary" %>
+    <% end %>
+    <%= link_to "Back", campaigns_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <div class="stat">
+    <div class="stat-title">Status</div>
+    <div class="stat-value text-lg"><%= @campaign.status.titleize %></div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Completed</div>
+    <div class="stat-value text-lg"><%= @campaign.completed_contacts %> / <%= @campaign.total_contacts %></div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Failed</div>
+    <div class="stat-value text-lg text-red-500"><%= @campaign.failed_contacts %></div>
+  </div>
+</div>
+
+<div class="card mb-6">
+  <div class="card-body">
+    <h2 class="card-title">Call Script</h2>
+    <pre class="bg-gray-900 text-green-200 p-4 rounded overflow-x-auto whitespace-pre-wrap"><%= @campaign.script %></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title">Call Log</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Number</th>
+          <th>Status</th>
+          <th>Provider</th>
+          <th>Picked?</th>
+          <th>Duration</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @call_entries.each do |entry| %>
+          <tr>
+            <td><%= entry.formatted_number %></td>
+            <td><%= entry.status.titleize %></td>
+            <td><%= entry.provider_status %></td>
+            <td><%= entry.picked_up? ? "Yes" : "No" %></td>
+            <td><%= entry.duration_seconds || "-" %></td>
+            <td><%= entry.updated_at.strftime("%d %b %Y %H:%M") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+

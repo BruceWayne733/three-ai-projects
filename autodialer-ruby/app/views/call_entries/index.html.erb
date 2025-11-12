@@ -1,0 +1,34 @@
+<h1 class="text-2xl font-semibold mb-4">Call Entries for <%= @campaign.name %></h1>
+<%= link_to "Back to Campaign", campaign_path(@campaign), class: "btn btn-secondary mb-4" %>
+
+<div class="card">
+  <div class="card-body">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Number</th>
+          <th>Status</th>
+          <th>Provider Status</th>
+          <th>Picked?</th>
+          <th>Duration</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @call_entries.each_with_index do |entry, index| %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= entry.formatted_number %></td>
+            <td><%= entry.status.titleize %></td>
+            <td><%= entry.provider_status %></td>
+            <td><%= entry.picked_up? ? "Yes" : "No" %></td>
+            <td><%= entry.duration_seconds || "-" %></td>
+            <td><%= entry.updated_at.strftime("%d %b %Y %H:%M") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+

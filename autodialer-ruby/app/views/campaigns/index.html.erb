@@ -1,0 +1,70 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-semibold">Autodialer Dashboard</h1>
+  <div class="space-x-2">
+    <%= link_to "New Campaign", new_campaign_path, class: "btn btn-primary" %>
+    <%= link_to "AI Prompt", new_ai_prompt_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="card">
+    <h2 class="card-title">Campaigns</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Progress</th>
+          <th>Numbers</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @campaigns.each do |campaign| %>
+          <tr>
+            <td><%= campaign.name %></td>
+            <td><%= campaign.status.titleize %></td>
+            <td>
+              <div class="progress">
+                <div class="progress-bar" style="width: <%= campaign.progress_percentage %>%"></div>
+              </div>
+              <small><%= campaign.progress_percentage %>%</small>
+            </td>
+            <td>
+              <%= campaign.completed_contacts %> / <%= campaign.total_contacts %><br>
+              <small class="text-red-500"><%= campaign.failed_contacts %> failed</small>
+            </td>
+            <td><%= link_to "View", campaign_path(campaign), class: "btn btn-sm" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Recent Calls</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Campaign</th>
+          <th>Number</th>
+          <th>Status</th>
+          <th>Duration</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_entries.each do |entry| %>
+          <tr>
+            <td><%= link_to entry.campaign.name, campaign_path(entry.campaign) %></td>
+            <td><%= entry.formatted_number %></td>
+            <td><%= entry.status.titleize %></td>
+            <td><%= entry.duration_seconds || "-" %></td>
+            <td><%= time_ago_in_words(entry.updated_at) %> ago</td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
